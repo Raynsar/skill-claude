@@ -5,7 +5,7 @@ Buat folder proyek di working directory user, mis. `./<judul-kebab>/`, berisi `b
 ## Pilih pipeline dulu (jujur ke user)
 | Pipeline | Hasil nyata | Cocok untuk |
 |---|---|---|
-| **A. Code-render** | File **MP4 sungguhan** dengan durasi tepat, dirender dari kode canvas lewat `tools/render/render.mjs` (butuh Node, ffmpeg, dan Chrome atau Edge) | Style flat/vector (S01 sangat cocok). Style painterly (S02) hanya pendekatan sederhana |
+| **A. Code-render** | File **MP4 sungguhan** dengan durasi tepat, dirender dari kode canvas lewat `tools/render/render.mjs` (butuh Node, ffmpeg, dan Chrome atau Edge) | Style flat/vector (S01 sangat cocok), **S03 (mode 3D `Stick3D`)**. Style painterly (S02) hanya pendekatan sederhana |
 | **B. Prompt package** | Storyboard + prompt gambar per shot + prompt image-to-video + negative, siap ditempel ke generator eksternal | Semua style, terutama yang painterly/rendered (S02) |
 | **C. Generator tool** | Gambar/video dari tool generator yang memang terhubung di sesi | Hanya kalau tool-nya ada. Cek dulu, jangan berasumsi |
 
@@ -44,7 +44,7 @@ Untuk kanvas 1080×1920:
 
 ## Stage 5 — Visual generation
 - Pipeline B/C: tulis prompt per shot (identitas karakter verbatim + aksi + kamera + environment + STYLE LOCK + negative).
-- Pipeline A: bangun `scene.html` dari `templates/scene-template.html`:
+- Pipeline A: bangun `scene.html` dari `templates/scene-template.html` (style 2D) atau **`templates/scene-3d-template.html` (S03 / dunia 3D)**. Untuk 3D: satu `Stick3D.stage` per lokasi, karakter dari `Stick3D.character(spec)`, kamera `S.cam`, dan `S.render(t,{grade})` mengembalikan ctx 2D untuk caption. API lengkap ada di komentar atas `tools/render/stick3d.js`. Render 3D jauh lebih lambat (WebGL software), jadi review dengan `--stills` dulu dan pakai `renderScale` 0.5–0.75 untuk draft:
   - set `SCENE = {width, height, fps, duration}` sesuai brief
   - definisikan setiap karakter **sekali** sebagai fungsi gambar (Identity Lock dalam kode: hex dan proporsi H dari style)
   - definisikan environment per lokasi sebagai fungsi berlapis (sesuai urutan lapisan di environment-design.md)

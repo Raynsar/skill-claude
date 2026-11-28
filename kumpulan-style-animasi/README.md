@@ -18,6 +18,7 @@ Perpustakaan style animasi pribadi untuk Claude Code. Setiap gambar referensi bi
 |---|---|---|
 | S01 | Cartoon 3D Stylized | `styles/cartoon-3d-stylized/` |
 | S02 | Cinematic Miniature Storybook | `styles/cinematic-miniature-storybook/` |
+| S03 | 3D Stick Explainer | `styles/three-d-stick-explainer/` |
 
 Daftar terbaru selalu ada di `registry.json` (jalankan `node tools/library.mjs list`).
 
@@ -65,3 +66,6 @@ Node ≥ 18, ffmpeg di PATH, dan Google Chrome atau Microsoft Edge. `puppeteer-c
 - 32 SFX bawaan hasil sintesis (bebas hak cipta): `node tools/audio/sfx.mjs list`. Taruh SFX milikmu di `sfx/library/`. File di sana menang atas SFX bawaan yang namanya sama.
 - Untuk video dari generator lain: `node tools/audio/mix.mjs --video klip.mp4 --cues cues.json --out final.mp4`.
 - Panduan lengkap: `workflows/sound-design.md`.
+
+## Mode 3D (S03)
+Scene yang memakai `Stick3D` otomatis dirender dengan Three.js: dunia 3D toon dengan garis tinta dan bayangan, karakter stick 2D sebagai billboard, kamera keyframe, grading (`day`/`golden`/`dusk`/`night`), dan caption besar. Mulai dari `templates/scene-3d-template.html`.

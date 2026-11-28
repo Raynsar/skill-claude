@@ -1,0 +1,98 @@
+<!doctype html>
+<!--
+  S03 "3D Stick Explainer" scene template (render.mjs auto-detects 3D mode and injects THREE + Stick3D + Anim).
+  Pola: satu Stage per LOKASI (set 3D dibangun sekali), SHOTS memilih stage + kamera + aksi + caption.
+  - Karakter: Stick3D.character(spec) — definisikan SEKALI (Identity Lock), pakai di semua stage via makeCast().
+  - Kamera: S.cam(t, [[detik,{pos,look,fov}],...]) — selalu bergerak (dolly/orbit/low-angle), 2.5–5 s per shot.
+  - Grade: 'day' | 'golden' | 'dusk' | 'night' | 'flat'.   Caption: Stick3D.caption / Stick3D.pill (safe zone 9:16).
+  - Audio: window.AUDIO (lihat workflows/sound-design.md).
+  Preview: node render.mjs scene.html --stills stills    Render: node render.mjs scene.html out/video.mp4
+-->
+<html><head><meta charset="utf-8"><title>scene-3d</title><style>html,body{margin:0;background:#111}canvas{display:block;max-width:100vw;max-height:100vh}</style></head>
+<body><canvas id="c"></canvas>
+<script>
+window.SCENE = { width: 1080, height: 1920, fps: 30, duration: 12 };   // S03 — 9:16
+const P = Stick3D.props;
+
+// ---------- CAST (Identity Lock dalam kode) ----------
+const CAST = {
+  mandor: { body: '#F07A1E', hat: 'hardhat', hatColor: '#F5B800', details: ['vest'], bodyW: 200 },
+  ibu:    { body: '#7E4BC2', hat: 'hijab', hatColor: '#E77FA0', details: ['scarf'], scarf: '#2FA84F', bodyW: 240, bodyH: 360 },
+  pegawai:{ body: '#F4F4F0', hat: 'hair', details: ['buttons'], prop: 'envelope', bodyW: 190 },
+};
+
+// ---------- STAGE 1: jalan tol ----------
+const tol = Stick3D.stage({ width: SCENE.width, height: SCENE.height, sky: 'day' });
+tol.add(P.ground({ type: 'grass', size: 160 }));
+tol.add(P.riceField({ w: 60, d: 60, plots: 8 }), [-34, 0, -20]);
+tol.add(P.riceField({ w: 60, d: 60, plots: 8 }), [34, 0, -20]);
+tol.add(P.road({ length: 300, width: 9, lanes: 3 }), [0, 0, -120]);
+for (const s of [-1, 1]) tol.add(P.box({ size: [0.5, 0.9, 300], color: '#C9CCD2' }), [s * 4.9, 0, -120]);
+for (let i = 0; i < 6; i++) tol.add(P.palm({ h: 6, seed: i }), [(i % 2 ? 1 : -1) * 8, 0, -10 - i * 12]);
+tol.add(P.cloud({ s: 2, seed: 1 }), [-14, 22, -70]); tol.add(P.cloud({ s: 1.5, seed: 4 }), [16, 26, -90]);
+const mandor = tol.addCharacter(Stick3D.character(CAST.mandor), [-1.3, 0, -5]);
+const pegawaiT = tol.addCharacter(Stick3D.character(CAST.pegawai), [0.85, 0, -2.5]);
+
+// ---------- STAGE 2: halaman desa ----------
+const desa = Stick3D.stage({ width: SCENE.width, height: SCENE.height, sky: 'day' });
+desa.add(P.ground({ type: 'dirt', size: 90 }));
+desa.add(P.house({ w: 7, d: 5, h: 3.2 }), [-3, 0, -6], 0.25);
+desa.add(P.house({ w: 5, d: 4, h: 2.8, roof: '#E85D22' }), [6, 0, -9], -0.3);
+desa.add(P.wall({ length: 24 }), [2, 0, -14]);
+desa.add(P.tree({ h: 5, seed: 3 }), [4, 0, -4]); desa.add(P.tree({ h: 4, seed: 7 }), [-7, 0, -2]);
+desa.add(P.bench({}), [-1.5, 0, -3.2], 0.2);
+desa.add(P.cloud({ s: 1.6, seed: 2 }), [-8, 16, -45]);
+const ibu = desa.addCharacter(Stick3D.character(CAST.ibu), [-0.75, 0, 0]);
+const pegawai = desa.addCharacter(Stick3D.character(CAST.pegawai), [0.75, 0, 0.2]);
+
+// ---------- STAGE 3: gerbang keraton + papan (golden hour) ----------
+const keraton = Stick3D.stage({ width: SCENE.width, height: SCENE.height, sky: 'golden', sun: [-10, 8, 6], sunColor: '#FFC48A' });
+keraton.add(P.ground({ type: 'grass', size: 120 }));
+keraton.add(P.gate({}), [0, 0, -10]);
+keraton.add(P.wall({ length: 14, h: 2.6, trim: '#1F8A4C' }), [-10, 0, -10]); keraton.add(P.wall({ length: 14, h: 2.6, trim: '#1F8A4C' }), [10, 0, -10]);
+keraton.add(P.flag({}), [-4.6, 0, -8]); keraton.add(P.flag({}), [4.6, 0, -8]);
+keraton.add(P.sign({ text: 'KOS', sub: 'PEMILIK: KERATON', w: 3.4, h: 1.5, postH: 1.6 }), [0, 0, -3]);
+keraton.add(P.coinStack({ n: 10 }), [-1.2, 0, -2]); keraton.add(P.coinStack({ n: 6 }), [-0.6, 0, -1.6]); keraton.add(P.coinStack({ n: 13 }), [1.0, 0, -2.2]);
+
+// ---------- SHOTS (storyboard) ----------
+const SHOTS = [
+  { start: 0, end: 4, draw(lt, t) {
+      tol.cam(lt, [[0, { pos: [0.4, 0.7, 5], look: [0, 1.0, -4] }], [4, { pos: [-0.2, 0.9, 2.2], look: [0, 1.1, -4] }]]);
+      mandor.set({ expr: 'bored', blink: Anim.blink(t, 1) }); pegawaiT.set({ expr: 'smile', blink: Anim.blink(t, 2), armR: lt > 1.5 ? 'wave' : 'down' });
+      const ctx = tol.render(t, { grade: 'day' });
+      Stick3D.caption(ctx, { kicker: 'Di Jogja ada jalan tol', text: 'yang dibangun di atas tanah', highlight: 'tanah', y: 400, a: Anim.prog(lt, 0.2, 0.6) });
+  } },
+  { start: 4, end: 8, draw(lt, t) {
+      desa.cam(lt, [[0, { pos: [0.6, 1.3, 7.2], look: [0, 1.05, 0] }], [4, { pos: [-0.5, 1.1, 5.2], look: [0, 1.0, 0] }]]);
+      ibu.set({ expr: lt > 2 ? 'shock' : 'happy', blink: Anim.blink(t, 3) });
+      pegawai.set({ expr: 'smile', blink: Anim.blink(t, 4), talk: Anim.talk(t, [[4.4, 6.2]]) });
+      const ctx = desa.render(t, { grade: 'day' });
+      Stick3D.pill(ctx, { label: 'Fakta', text: 'Tanahnya tidak boleh dijual', y: 320, a: Anim.prog(lt, 0.1, 0.4) });
+  } },
+  { start: 8, end: 12, draw(lt, t) {
+      keraton.cam(lt, [[0, { pos: [5, 0.8, 9], look: [0, 2.6, -6] }], [4, { pos: [-1.5, 1.2, 5.5], look: [0, 2.2, -4] }]]);
+      const ctx = keraton.render(t, { grade: 'golden' });
+      Stick3D.caption(ctx, { text: 'Jawabannya: disewa', highlight: 'disewa', y: 380, size: 96, a: Anim.prog(lt, 0.3, 0.7) });
+  } },
+];
+
+window.AUDIO = {
+  sfx: [
+    [0, 'amb-wind', { loop: true, vol: 0.25, dur: 8 }],
+    [0.25, 'whoosh-fast', { vol: 0.45 }],
+    [3.85, 'whoosh', { vol: 0.5 }],
+    [4.35, 'pop', { vol: 0.5 }],
+    [6.0, 'boing', { vol: 0.45 }],
+    [7.85, 'whoosh', { vol: 0.5 }],
+    [8.0, 'amb-birds', { loop: true, vol: 0.2, dur: 4 }],
+    [8.4, 'cash', { vol: 0.55 }],
+  ],
+  lufs: -14,
+};
+
+window.renderFrame = (t) => {
+  const shot = SHOTS.find((s) => t >= s.start && t < s.end) || SHOTS[SHOTS.length - 1];
+  shot.draw(t - shot.start, t);
+};
+if (!navigator.webdriver) { const t0 = performance.now(); (function loop() { renderFrame(((performance.now() - t0) / 1000) % SCENE.duration); requestAnimationFrame(loop); })(); }
+</script></body></html>

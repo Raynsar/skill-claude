@@ -4,6 +4,7 @@
   "type": "module",
   "description": "Deterministic canvas-to-MP4 renderer for the kumpulan-style-animasi skill",
   "dependencies": {
-    "puppeteer-core": "23.11.1"
+    "puppeteer-core": "23.11.1",
+    "three": "0.160.0"
   }
 }

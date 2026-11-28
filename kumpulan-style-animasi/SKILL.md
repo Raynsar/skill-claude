@@ -21,7 +21,7 @@ Root skill: folder tempat file ini berada (`~/.claude/skills/kumpulan-style-anim
 | `templates/` | Template kosong untuk style, karakter, environment, storyboard, animasi, scene HTML |
 | `workflows/` | Prosedur langkah demi langkah per fitur (baca yang relevan sebelum mengerjakan) |
 | `tools/library.mjs` | CLI: `list`, `show`, `validate`, `new-style`, `new-version`, `new-character`, `mix-check` |
-| `tools/render/` | Renderer animasi berbasis kode (canvas → MP4 via ffmpeg, audio otomatis dicampur) |
+| `tools/render/` | Renderer animasi berbasis kode (canvas → MP4 via ffmpeg, audio otomatis dicampur). Mode 3D otomatis aktif bila scene memakai `Stick3D` (Three.js + `stick3d.js`: dunia 3D toon, garis tinta, karakter stick billboard, kamera, grading, caption) |
 | `tools/audio/` | `sfx.mjs` (list/build/resolve SFX), `mix.mjs` (campur SFX + musik + VO ke video, ducking, loudness −14 LUFS, cue sheet) |
 | `sfx/builtin/` · `sfx/library/` | 32 SFX sintesis bawaan · koleksi SFX pribadi user (menang atas bawaan bila namanya sama) |
 

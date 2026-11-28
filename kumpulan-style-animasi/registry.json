@@ -6,33 +6,96 @@
       "id": "S01",
       "slug": "cartoon-3d-stylized",
       "name": "Cartoon 3D Stylized",
-      "aliases": ["style 1", "style nomor 1", "kartun sawah", "cartoon 3d"],
+      "aliases": [
+        "style 1",
+        "style nomor 1",
+        "kartun sawah",
+        "cartoon 3d"
+      ],
       "version": 1,
       "parent": null,
       "status": "active",
       "created": "2026-11-27",
       "description": "Karakter kartun 2D flat-vector berkepala besar dengan outline gelap tebal dan cel-shading satu tone, ditempatkan di depan latar 3D stylized yang lembut, berkabut, dan blur (pedesaan/sawah). Nada earthy-pastel, cahaya mendung yang lembut, staging ala video explainer.",
-      "key_traits": ["kepala besar ~2.5 head-tall", "outline cokelat-hitam tebal", "cel shading 1 tone", "mata titik kecil + kelopak", "latar 3D blur berkabut", "palet earthy-pastel"],
+      "key_traits": [
+        "kepala besar ~2.5 head-tall",
+        "outline cokelat-hitam tebal",
+        "cel shading 1 tone",
+        "mata titik kecil + kelopak",
+        "latar 3D blur berkabut",
+        "palet earthy-pastel"
+      ],
       "best_pipeline": "code-render (sangat cocok) atau prompt generator",
-      "references": ["styles/cartoon-3d-stylized/references/ref-01-original.png"]
+      "references": [
+        "styles/cartoon-3d-stylized/references/ref-01-original.png"
+      ]
     },
     {
       "id": "S02",
       "slug": "cinematic-miniature-storybook",
       "name": "Cinematic Miniature Storybook",
-      "aliases": ["style 2", "style nomor 2", "storybook", "miniature", "western malam"],
+      "aliases": [
+        "style 2",
+        "style nomor 2",
+        "storybook",
+        "miniature",
+        "western malam"
+      ],
       "version": 1,
       "parent": null,
       "status": "active",
       "created": "2026-11-27",
       "description": "Karakter berkepala bulat sempurna warna gading, wajah sangat minimal, badan tabung kecil dan tungkai stick hitam tipis, berdiri di lingkungan painterly yang jauh lebih detail (toko, jalan kota western) dengan cahaya sinematik: malam biru gelap dan cahaya kuning hangat dari jendela/lentera. Terasa seperti diorama miniatur atau panel buku cerita.",
-      "key_traits": ["kepala bulat sempurna gading", "stick limbs hitam", "wajah minimal ekspresif", "outline hitam tebal di karakter", "environment painterly detail", "warm vs cool lighting malam"],
+      "key_traits": [
+        "kepala bulat sempurna gading",
+        "stick limbs hitam",
+        "wajah minimal ekspresif",
+        "outline hitam tebal di karakter",
+        "environment painterly detail",
+        "warm vs cool lighting malam"
+      ],
       "best_pipeline": "prompt generator (utama); code-render hanya pendekatan",
       "references": [
         "styles/cinematic-miniature-storybook/references/ref-01-original.png",
         "styles/cinematic-miniature-storybook/references/ref-01a-prize-counter-interior.png",
         "styles/cinematic-miniature-storybook/references/ref-01b-night-street-first-bank.png",
         "styles/cinematic-miniature-storybook/references/ref-01c-photographer-storefront.png"
+      ]
+    },
+    {
+      "id": "S03",
+      "slug": "three-d-stick-explainer",
+      "name": "3D Stick Explainer",
+      "aliases": [
+        "style 3",
+        "style nomor 3",
+        "3d stick",
+        "stick 3d",
+        "kisah 3d"
+      ],
+      "version": 1,
+      "parent": null,
+      "status": "active",
+      "created": "2026-11-29",
+      "description": "Karakter stick 2D (kepala bulat krem, badan telur berwarna, kaki stick hitam) sebagai billboard di dunia 3D toon low-poly dengan garis tinta, bayangan matahari nyata, kamera yang terus bergerak, warna cerah atau golden hour, dan format explainer VO dengan caption besar.",
+      "key_traits": [
+        "karakter stick 2D billboard",
+        "dunia 3D toon + ink outline",
+        "kamera selalu bergerak",
+        "palet cerah / golden hour",
+        "caption besar kata kunci oranye",
+        "explainer fakta lokal"
+      ],
+      "best_pipeline": "code-render 3D (Stick3D + Three.js)",
+      "references": [
+        "styles/three-d-stick-explainer/references/ref-01a-tol-road-two-workers.png",
+        "styles/three-d-stick-explainer/references/ref-01b-village-two-characters.png",
+        "styles/three-d-stick-explainer/references/ref-01c-keraton-gate-wide.png",
+        "styles/three-d-stick-explainer/references/ref-01d-worker-excavator.png",
+        "styles/three-d-stick-explainer/references/ref-01e-golden-hour-grade-sign.png",
+        "styles/three-d-stick-explainer/references/ref-01f-closeup-props-coins.png",
+        "styles/three-d-stick-explainer/references/ref-02a-ig-office-closeup-caption.png",
+        "styles/three-d-stick-explainer/references/ref-02b-ig-dynamic-run-caption.png"
       ]
     }
   ],

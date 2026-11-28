@@ -48,14 +48,34 @@ const exe = [process.env.CHROME_PATH,
 ].filter(Boolean).find((p) => fs.existsSync(p));
 if (!exe) { console.error('Chrome/Edge tidak ditemukan. Set CHROME_PATH.'); process.exit(1); }
 
-const browser = await puppeteer.launch({ executablePath: exe, headless: true, args: ['--allow-file-access-from-files'] });
+// 3D mode: scenes that use Stick3D / THREE get Three.js + the stick3d kit injected, and WebGL enabled.
+const sceneSrc = fs.readFileSync(scenePath, 'utf8');
+const is3D = /\bStick3D\b|\bTHREE\./.test(sceneSrc);
+const GL_MODE = process.env.S3D_GL || 'gpu';   // 'gpu' (hardware, fast) or 'swiftshader' (software, slow but always works)
+const glArgs = !is3D ? [] : GL_MODE === 'swiftshader'
+  ? ['--enable-webgl', '--ignore-gpu-blocklist', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']
+  : ['--enable-webgl', '--ignore-gpu-blocklist', '--enable-gpu', '--enable-gpu-rasterization', ...(process.platform === 'win32' ? ['--use-angle=d3d11'] : [])];
+const browser = await puppeteer.launch({ executablePath: exe, headless: true, protocolTimeout: 600000,
+  args: ['--allow-file-access-from-files', ...glArgs] });
 const page = await browser.newPage();
 let sceneErr = null;
 page.on('pageerror', (e) => { sceneErr = e.message; console.error('[scene error]', e.message); });
 page.on('console', (m) => { if (m.type() === 'error') console.error('[scene console]', m.text()); });
 await page.evaluateOnNewDocument(fs.readFileSync(path.join(HERE, 'anim.js'), 'utf8'));
+if (is3D) {
+  let threeSrc;
+  try { threeSrc = fs.readFileSync(path.join(HERE, 'node_modules', 'three', 'build', 'three.min.js'), 'utf8'); } catch {
+    console.log('Installing three (first 3D render)...');
+    spawnSync('npm', ['install', '--no-audit', '--no-fund', '--silent'], { cwd: HERE, stdio: 'inherit', shell: true });
+    threeSrc = fs.readFileSync(path.join(HERE, 'node_modules', 'three', 'build', 'three.min.js'), 'utf8');
+  }
+  // silence the r150+ "build/three.min.js deprecated" console warning
+  await page.evaluateOnNewDocument('(function(){const w=console.warn;console.warn=function(...a){if(String(a[0]).includes("three.min.js"))return;w.apply(console,a)}})();' + threeSrc);
+  await page.evaluateOnNewDocument(fs.readFileSync(path.join(HERE, 'stick3d.js'), 'utf8'));
+}
 await page.goto(pathToFileURL(scenePath).href, { waitUntil: 'load' });
 await page.evaluate(async () => { if (window.sceneReady) await window.sceneReady; if (document.fonts) await document.fonts.ready; });
+if (is3D && sceneErr && /webgl/i.test(sceneErr)) console.error(`WebGL gagal di mode ${GL_MODE}. Coba lagi dengan env S3D_GL=${GL_MODE === 'gpu' ? 'swiftshader' : 'gpu'}.`);
 const S = await page.evaluate(() => window.SCENE);
 if (!S || !S.width || !S.height || !S.fps || !S.duration) { console.error('window.SCENE {width,height,fps,duration} tidak lengkap'); await browser.close(); process.exit(1); }
 await page.evaluate((S) => { const c = document.getElementById('c'); c.width = S.width; c.height = S.height; }, S);
