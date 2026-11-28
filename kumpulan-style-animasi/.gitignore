@@ -1,0 +1,6 @@
+node_modules/
+*.video-only.mp4
+*.tmp.mp4
+.DS_Store
+Thumbs.db
+sfx/builtin/*.wav

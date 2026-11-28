@@ -1,0 +1,40 @@
+{
+  "library": "kumpulan-style-animasi",
+  "schema_version": 1,
+  "styles": [
+    {
+      "id": "S01",
+      "slug": "cartoon-3d-stylized",
+      "name": "Cartoon 3D Stylized",
+      "aliases": ["style 1", "style nomor 1", "kartun sawah", "cartoon 3d"],
+      "version": 1,
+      "parent": null,
+      "status": "active",
+      "created": "2026-11-27",
+      "description": "Karakter kartun 2D flat-vector berkepala besar dengan outline gelap tebal dan cel-shading satu tone, ditempatkan di depan latar 3D stylized yang lembut, berkabut, dan blur (pedesaan/sawah). Nada earthy-pastel, cahaya mendung yang lembut, staging ala video explainer.",
+      "key_traits": ["kepala besar ~2.5 head-tall", "outline cokelat-hitam tebal", "cel shading 1 tone", "mata titik kecil + kelopak", "latar 3D blur berkabut", "palet earthy-pastel"],
+      "best_pipeline": "code-render (sangat cocok) atau prompt generator",
+      "references": ["styles/cartoon-3d-stylized/references/ref-01-original.png"]
+    },
+    {
+      "id": "S02",
+      "slug": "cinematic-miniature-storybook",
+      "name": "Cinematic Miniature Storybook",
+      "aliases": ["style 2", "style nomor 2", "storybook", "miniature", "western malam"],
+      "version": 1,
+      "parent": null,
+      "status": "active",
+      "created": "2026-11-27",
+      "description": "Karakter berkepala bulat sempurna warna gading, wajah sangat minimal, badan tabung kecil dan tungkai stick hitam tipis, berdiri di lingkungan painterly yang jauh lebih detail (toko, jalan kota western) dengan cahaya sinematik: malam biru gelap dan cahaya kuning hangat dari jendela/lentera. Terasa seperti diorama miniatur atau panel buku cerita.",
+      "key_traits": ["kepala bulat sempurna gading", "stick limbs hitam", "wajah minimal ekspresif", "outline hitam tebal di karakter", "environment painterly detail", "warm vs cool lighting malam"],
+      "best_pipeline": "prompt generator (utama); code-render hanya pendekatan",
+      "references": [
+        "styles/cinematic-miniature-storybook/references/ref-01-original.png",
+        "styles/cinematic-miniature-storybook/references/ref-01a-prize-counter-interior.png",
+        "styles/cinematic-miniature-storybook/references/ref-01b-night-street-first-bank.png",
+        "styles/cinematic-miniature-storybook/references/ref-01c-photographer-storefront.png"
+      ]
+    }
+  ],
+  "characters": []
+}

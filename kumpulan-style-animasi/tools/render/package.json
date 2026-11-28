@@ -1,0 +1,9 @@
+{
+  "name": "kumpulan-style-animasi-render",
+  "private": true,
+  "type": "module",
+  "description": "Deterministic canvas-to-MP4 renderer for the kumpulan-style-animasi skill",
+  "dependencies": {
+    "puppeteer-core": "23.11.1"
+  }
+}

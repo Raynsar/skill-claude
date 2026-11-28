@@ -1,0 +1,133 @@
+<!doctype html>
+<!--
+  Scene template for tools/render/render.mjs (Pipeline A: code-render).
+  1. Set SCENE sesuai brief (9:16 = 1080x1920, 16:9 = 1920x1080).
+  2. Isi STYLE dengan hex + proporsi dari styles/<slug>/color-palette.md & character-design.md (HANYA style yang dipakai).
+  3. Definisikan tiap karakter SEKALI (Identity Lock dalam kode) dan environment per lokasi.
+  4. Susun SHOTS sesuai storyboard (jumlah durasi = SCENE.duration).
+  5. Jangan pakai Math.random / Date — gunakan Anim.rand(seed) supaya render deterministik.
+  6. 9:16 = TikTok/Reels/Shorts: subtitle & judul di band atas, RATA TENGAH x=540 (x 60–1020, y 260–800).
+     Wajah/kartu di bawahnya: x 60–900, y 800–1400 (tombol kanan mulai y≈800). Tidak ada teks di y<260 atau y>1400.
+     SHOW_SAFE=true untuk cek stills, false untuk render final.
+  Preview: node render.mjs scene.html --stills stills    Render: node render.mjs scene.html out/video.mp4
+-->
+<html><head><meta charset="utf-8"><title>scene</title>
+<style>html,body{margin:0;background:#111}canvas{display:block;max-width:100vw;max-height:100vh}</style>
+</head><body>
+<canvas id="c"></canvas>
+<script>
+window.SCENE = { width: 1080, height: 1920, fps: 30, duration: 6 };   // {STYLE_ID} — 9:16
+
+// ---- SAFE ZONE (TikTok / Reels / Shorts overlay) ----
+// 16:9 → pakai { x0: 60, y0: 60, x1: 1860, y1: 960 }
+const SAFE = { x0: 60, y0: 260, x1: 900, y1: 1400, topX1: 1020, btnY: 800, cx: 540 };
+const SHOW_SAFE = false;   // true saat review stills, false untuk render final
+function drawSafeGuide(ctx) {
+  ctx.save(); ctx.fillStyle = 'rgba(255,0,80,0.25)';
+  ctx.fillRect(0, 0, SCENE.width, SAFE.y0); ctx.fillRect(0, SAFE.y1, SCENE.width, SCENE.height - SAFE.y1);
+  ctx.fillRect(SAFE.x1, SAFE.btnY, SCENE.width - SAFE.x1, SAFE.y1 - SAFE.btnY);   // kolom tombol kanan
+  ctx.strokeStyle = '#ff0050'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(SAFE.cx, SAFE.y0); ctx.lineTo(SAFE.cx, SAFE.btnY); ctx.stroke();   // garis tengah
+  ctx.restore();
+}
+
+// ---- SUBTITLE (selalu di dalam SAFE) ----
+// band: 'top' (kotak mulai ≈ y 300, rata tengah x=540) atau 'low' (x 60–900, berakhir di SAFE.y1). Lebar 840, font 50, ≤ 3 baris.
+function subtitle(ctx, s, band = 'top', size = 50) {
+  ctx.save(); ctx.font = `bold ${size}px Georgia, serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const words = s.split(' '), lines = []; let cur = '';
+  for (const w of words) { const t2 = cur ? cur + ' ' + w : w; if (ctx.measureText(t2).width > 780 && cur) { lines.push(cur); cur = w; } else cur = t2; }
+  if (cur) lines.push(cur);
+  const lh = size * 1.28, bh = lines.length * lh + 40, by = band === 'top' ? SAFE.y0 + 40 : SAFE.y1 - bh;
+  const bx = band === 'top' ? SAFE.cx - 420 : SAFE.x0, tx = bx + 420;
+  Anim.rrect(ctx, bx, by, 840, bh, 24); Anim.ink(ctx, 'rgba(18,20,30,0.82)', '#E9C46A', 4);
+  ctx.fillStyle = '#F4EBD0'; lines.forEach((ln, i) => ctx.fillText(ln, tx, by + 20 + lh / 2 + i * lh));
+  ctx.restore();
+}
+
+// ---- STYLE TOKENS (salin dari folder style yang dipakai) ----
+const STYLE = {
+  id: '{STYLE_ID}',
+  outline: '#2A211C',
+  outlineRatio: 1 / 22,      // tebal outline relatif diameter kepala
+  sky: ['#CFC9B3', '#E4DFCC'],
+  ground: '#CFCFCB',
+};
+
+// ---- CHARACTERS (Identity Lock) ----
+// Satu fungsi per karakter; parameter hanya pose/ekspresi/gerak — bukan desain.
+function drawCharacterExample(ctx, { x, y, H, expr = 'netral', blink = 0, mouth = 0, bob = 0 }) {
+  const lw = H * STYLE.outlineRatio;
+  ctx.save(); ctx.translate(x, y + bob * H * 0.015);
+  // body
+  Anim.rrect(ctx, -0.5 * H, -1.5 * H, H, 0.9 * H, 0.2 * H); Anim.ink(ctx, '#717D8F', STYLE.outline, lw);
+  // head
+  ctx.beginPath(); ctx.ellipse(0, -2.0 * H, 0.52 * H, 0.5 * H, 0, 0, Math.PI * 2); Anim.ink(ctx, '#B87A4B', STYLE.outline, lw);
+  // eyes (blink squashes)
+  for (const s of [-1, 1]) {
+    ctx.beginPath(); ctx.ellipse(s * 0.19 * H, -2.0 * H, 0.045 * H, 0.06 * H * (1 - blink * 0.9), 0, 0, Math.PI * 2);
+    ctx.fillStyle = STYLE.outline; ctx.fill();
+  }
+  // mouth
+  ctx.beginPath(); ctx.ellipse(0, -1.78 * H, 0.07 * H, 0.012 * H + mouth * 0.04 * H, 0, 0, Math.PI * 2);
+  ctx.fillStyle = STYLE.outline; ctx.fill();
+  ctx.restore();
+}
+
+// ---- ENVIRONMENTS ----
+function drawEnvExample(ctx) {
+  const { width: W, height: H } = ctx.canvas;
+  const g = ctx.createLinearGradient(0, 0, 0, H * 0.6); g.addColorStop(0, STYLE.sky[0]); g.addColorStop(1, STYLE.sky[1]);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = STYLE.ground; ctx.fillRect(0, H * 0.78, W, H * 0.22);
+}
+
+// ---- SHOTS (storyboard) ----
+const SHOTS = [
+  { start: 0, end: 3, draw(ctx, lt, t) {
+      ctx.save(); Anim.camera(ctx, { zoom: Anim.kf(lt, [[0, 1], [3, 1.06]]) });
+      drawEnvExample(ctx);
+      drawCharacterExample(ctx, { x: 540, y: 1500, H: 300, blink: Anim.blink(t, 1), bob: Anim.bob(t) });
+      ctx.restore();
+  } },
+  { start: 3, end: 6, draw(ctx, lt, t) {
+      drawEnvExample(ctx);
+      drawCharacterExample(ctx, { x: 500, y: 1400, H: 280, blink: Anim.blink(t, 2), mouth: Anim.talk(t, [[3.5, 5.5]]), bob: Anim.bob(t) });
+  } },
+];
+
+// Subtitle per kalimat VO: [mulai, selesai, teks, band]
+const CAPS = [[0, 3, 'Contoh subtitle di band atas.', 'top'], [3, 6, 'Contoh subtitle kedua.', 'top']];
+
+// ---- AUDIO (dicampur otomatis oleh render.mjs setelah video jadi) ----
+// sfx: [detik, nama, {vol, loop, dur, fadeIn, fadeOut, rate, pan}] — nama dari `node tools/audio/sfx.mjs list`,
+//      file di folder sfx/ di samping scene ini, atau path langsung. Pilih SFX dari styles/<slug>/sound-design.md.
+// music / vo: path relatif terhadap scene ini (atau pakai --music / --vo saat render). Musik otomatis di-duck di bawah VO.
+window.AUDIO = {
+  sfx: [
+    [0.0, 'amb-wind', { loop: true, vol: 0.25, dur: 6 }],   // ambience sepanjang video
+    [0.3, 'pop-soft'],                                     // karakter muncul
+    [2.85, 'whoosh', { vol: 0.6 }],                        // sedikit sebelum cut di 3.0
+    [3.5, 'blip', { vol: 0.5 }],                           // mulai bicara
+  ],
+  // music: { file: 'music.mp3', vol: 0.3, fadeIn: 1, fadeOut: 2 },
+  // vo: [{ file: 'vo.wav', start: 0.5 }],
+  lufs: -14,
+};
+
+const ctx = document.getElementById('c').getContext('2d');
+window.renderFrame = (t) => {
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, SCENE.width, SCENE.height);
+  Anim.playScenes(ctx, t, SHOTS, 0);   // 0 = hard cut, >0 = crossfade seconds
+  for (const [a, b, s, band] of CAPS) if (t >= a && t < b) subtitle(ctx, s, band);
+  if (SHOW_SAFE) drawSafeGuide(ctx);
+};
+
+// Live preview when opened directly in a browser (renderer ignores this).
+if (!navigator.webdriver) {
+  const c = document.getElementById('c'); c.width = SCENE.width; c.height = SCENE.height;
+  const t0 = performance.now();
+  (function loop() { renderFrame(((performance.now() - t0) / 1000) % SCENE.duration); requestAnimationFrame(loop); })();
+}
+</script>
+</body></html>
