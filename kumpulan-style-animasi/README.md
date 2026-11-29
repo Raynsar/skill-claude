@@ -19,6 +19,11 @@ Perpustakaan style animasi pribadi untuk Claude Code. Setiap gambar referensi bi
 | S01 | Cartoon 3D Stylized | `styles/cartoon-3d-stylized/` |
 | S02 | Cinematic Miniature Storybook | `styles/cinematic-miniature-storybook/` |
 | S03 | 3D Stick Explainer | `styles/three-d-stick-explainer/` |
+| S04 | Chibi 3D Clay Render | `styles/chibi-3d-clay-render/` |
+
+| Karakter | Nama | Style | Folder |
+|---|---|---|---|
+| C001 | Narator Detektif (locked) | S04 | `characters/C001-narator-detektif/` |
 
 Daftar terbaru selalu ada di `registry.json` (jalankan `node tools/library.mjs list`).
 

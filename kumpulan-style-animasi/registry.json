@@ -97,7 +97,53 @@
         "styles/three-d-stick-explainer/references/ref-02a-ig-office-closeup-caption.png",
         "styles/three-d-stick-explainer/references/ref-02b-ig-dynamic-run-caption.png"
       ]
+    },
+    {
+      "id": "S04",
+      "slug": "chibi-3d-clay-render",
+      "name": "Chibi 3D Clay Render",
+      "aliases": [
+        "style 4",
+        "style nomor 4",
+        "chibi clay",
+        "clay 3d",
+        "chibi 3d",
+        "detektif clay"
+      ],
+      "version": 1,
+      "parent": null,
+      "status": "active",
+      "created": "2026-11-29",
+      "description": "Karakter chibi 3D berkepala besar dengan material clay/matte, dirender Blender EEVEE dengan cahaya matahari lembut, fill light, AO, dan latar abu netral; dibangun prosedural lewat skrip Python.",
+      "key_traits": [
+        "kepala telur ±0,5 tinggi badan",
+        "primitif halus tanpa outline",
+        "material clay/matte roughness tinggi",
+        "matahari hangat lembut + fill dingin + AO",
+        "latar abu netral + DOF halus",
+        "palet kalem monokrom + 1 aksen"
+      ],
+      "best_pipeline": "Blender prosedural (skrip bpy, EEVEE) atau prompt generator",
+      "references": [
+        "styles/chibi-3d-clay-render/references/ref-01a-full-shot-clay-detective.jpg",
+        "styles/chibi-3d-clay-render/references/ref-01b-close-up-face.jpg",
+        "styles/chibi-3d-clay-render/references/ref-01c-lineup-variants.jpg"
+      ]
     }
   ],
-  "characters": []
+  "characters": [
+    {
+      "id": "C001",
+      "name": "Narator Detektif",
+      "style_id": "S04",
+      "status": "locked",
+      "created": "2026-11-29",
+      "path": "characters/C001-narator-detektif",
+      "role": "Narator/host seri true crime (YT Shorts, Reels, TikTok)",
+      "version": "v2.2",
+      "source_blend": "D:/AI/Belajar AI/chibi/chibi_detective_master_v2.2.blend (lokal, tidak di repo)",
+      "rebuild": "characters/C001-narator-detektif/blender/build.py",
+      "sheet": "characters/C001-narator-detektif/sheet/character-reference-sheet.jpg"
+    }
+  ]
 }
