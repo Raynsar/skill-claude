@@ -26,11 +26,3 @@ function coverTemplate(ctx, { caseNo, title, drawVisual }) {
   ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 16; rr(ctx, 540 - lw / 2, ly - 40, lw, 80, 10, '#8E2E28', null); ctx.shadowColor = 'transparent';
   ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(caseNo, 540, ly + 3); ctx.restore();
 }
-
-// ----- Content 03 visual: cashier in front of the iron safe, three cowboy robber silhouettes behind -----
-function visual03(ctx) {
-  const t = 2.0;
-  for (let r = 0; r < 32; r++) for (let c = 0; c < 6; c++) { const bx = c * 200 - (r % 2) * 100, by = r * 60; rect(ctx, bx, by, 196, 56, `rgba(255,255,255,${0.03 + A().rand(r * 7 + c) * 0.05})`, 'rgba(0,0,0,0.4)', 3); }
-  glow(ctx, 560, 640, 760, '#FFD98A', 0.55); glow(ctx, 560, 700, 360, '#F6C66E', 0.3);
-  [[200, 470, 1.15], [540, 400, 1.35], [880, 470, 1.15]].forEach(([x, y, s]) => robberShadow(ctx, x, y, s, 1.25));
-  safe(ctx, 560, 640, 380, 520, { dial: 0.4 });
